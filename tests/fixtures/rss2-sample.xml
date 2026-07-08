@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title><![CDATA[연합인포맥스 전체기사]]></title>
+    <link>https://news.einfomax.co.kr</link>
+    <description><![CDATA[연합인포맥스]]></description>
+    <item>
+      <title><![CDATA[코스피, 외국인 순매도에 2,700선 하회]]></title>
+      <link>https://news.einfomax.co.kr/news/articleView.html?idxno=4300001</link>
+      <pubDate>Tue, 07 Jul 2026 09:15:00 +0900</pubDate>
+      <dc:creator><![CDATA[홍길동]]></dc:creator>
+    </item>
+    <item>
+      <title><![CDATA[원/달러 환율, 장중 1,380원 터치…3개월 만]]></title>
+      <link>https://news.einfomax.co.kr/news/articleView.html?idxno=4300002</link>
+      <pubDate>Tue, 07 Jul 2026 08:52:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>날짜 없는 항목</title>
+      <link>https://news.einfomax.co.kr/news/articleView.html?idxno=4300003</link>
+    </item>
+  </channel>
+</rss>

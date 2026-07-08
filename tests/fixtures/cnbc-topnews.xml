@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title><![CDATA[Top News & Analysis]]></title>
+    <link>https://www.cnbc.com/id/100003114/device/rss/rss.html</link>
+    <description><![CDATA[CNBC Top News]]></description>
+    <language>en-us</language>
+    <item>
+      <title><![CDATA[Fed officials signal patience on rate cuts as inflation cools slowly]]></title>
+      <link>https://www.cnbc.com/2026/07/07/fed-officials-signal-patience-on-rate-cuts.html</link>
+      <pubDate>Tue, 07 Jul 2026 14:45:12 GMT</pubDate>
+      <guid isPermaLink="true">https://www.cnbc.com/2026/07/07/fed-officials-signal-patience-on-rate-cuts.html</guid>
+    </item>
+    <item>
+      <title><![CDATA[Chip stocks rally as AI capex outlook brightens]]></title>
+      <link>https://www.cnbc.com/2026/07/07/chip-stocks-rally-ai-capex.html</link>
+      <pubDate>Tue, 07 Jul 2026 13:58:40 GMT</pubDate>
+      <guid isPermaLink="true">https://www.cnbc.com/2026/07/07/chip-stocks-rally-ai-capex.html</guid>
+    </item>
+  </channel>
+</rss>

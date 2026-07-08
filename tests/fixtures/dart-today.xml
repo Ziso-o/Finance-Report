@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>DART 오늘의 공시</title>
+    <link>https://dart.fss.or.kr</link>
+    <description>금융감독원 전자공시시스템 오늘의 공시</description>
+    <item>
+      <title>단일판매ㆍ공급계약체결 (한빛전자)</title>
+      <link>https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260707800123</link>
+      <pubDate>Tue, 07 Jul 2026 16:12:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>[기재정정]주요사항보고서(유상증자결정) (미래바이오)</title>
+      <link>https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260707800119</link>
+      <pubDate>Tue, 07 Jul 2026 15:47:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>

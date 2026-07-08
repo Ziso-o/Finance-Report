@@ -1,0 +1,24 @@
+[
+  {
+    "articleId": "0005123456",
+    "officeId": "215",
+    "officeName": "한국경제TV",
+    "title": "반도체주 동반 강세&quot;삼성전자 2%대 상승&quot;",
+    "summary": "외국인 매수세 유입에 반도체 대형주가 동반 상승했다.",
+    "datetime": "202607071410",
+    "imageOriginLink": ""
+  },
+  {
+    "articleId": "0003987654",
+    "officeId": "008",
+    "officeName": "머니투데이",
+    "title": "코스닥, 기관 매도에 약보합 마감",
+    "datetime": "2026-07-07 15:42:10"
+  },
+  {
+    "articleId": "",
+    "officeId": "001",
+    "title": "articleId 없는 항목은 제외되어야 함",
+    "datetime": "202607071500"
+  }
+]
