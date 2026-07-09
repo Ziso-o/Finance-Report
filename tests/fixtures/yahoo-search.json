@@ -1,0 +1,42 @@
+{
+  "explains": [],
+  "count": 4,
+  "quotes": [
+    {
+      "exchange": "NMS",
+      "shortname": "Apple Inc.",
+      "quoteType": "EQUITY",
+      "symbol": "AAPL",
+      "index": "quotes",
+      "score": 8722600,
+      "typeDisp": "Equity",
+      "longname": "Apple Inc.",
+      "exchDisp": "NASDAQ",
+      "isYahooFinance": true
+    },
+    {
+      "exchange": "KSC",
+      "shortname": "SamsungElec",
+      "quoteType": "EQUITY",
+      "symbol": "005930.KS",
+      "longname": "Samsung Electronics Co., Ltd.",
+      "exchDisp": "KSE",
+      "isYahooFinance": true
+    },
+    {
+      "exchange": "OPR",
+      "shortname": "AAPL Jul 2026 call",
+      "quoteType": "OPTION",
+      "symbol": "AAPL260717C00210000",
+      "exchDisp": "OPR",
+      "isYahooFinance": true
+    },
+    {
+      "index": "78ddc07626ff4bbcae663e88514c23a0",
+      "name": "Apple Hospitality REIT Inc",
+      "permalink": "apple-hospitality-reit",
+      "isYahooFinance": false
+    }
+  ],
+  "news": []
+}

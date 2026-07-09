@@ -1,0 +1,30 @@
+{
+  "chart": {
+    "result": [
+      {
+        "meta": {
+          "currency": "USD",
+          "symbol": "AAPL",
+          "exchangeName": "NMS",
+          "shortName": "Apple Inc.",
+          "longName": "Apple Inc.",
+          "regularMarketPrice": 213.55,
+          "chartPreviousClose": 208.14
+        },
+        "timestamp": [1751376600, 1751463000, 1751549400, 1751895000],
+        "indicators": {
+          "quote": [
+            {
+              "open": [208.91, 210.5, 212.1, null],
+              "high": [211.3, 213.0, 214.6, 215.2],
+              "low": [208.1, 209.9, 211.4, 212.8],
+              "close": [210.02, 212.44, 213.55, 214.4],
+              "volume": [45120000, 39880000, 41230000, 38550000]
+            }
+          ]
+        }
+      }
+    ],
+    "error": null
+  }
+}

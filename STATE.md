@@ -127,3 +127,14 @@
 - 미결(환경 제약): `npm run health` 라이브 헬스체크는 네트워크가 열린 로컬에서 실행할 것.
   fixture는 실서식 기반 재구성이므로 로컬 최초 기동 시 실응답 확인 권장 (회차 2 기록)
 - 실행법: `npm install` 후 터미널 1 `npm run proxy`, 터미널 2 `npm run dev` → http://localhost:5173
+
+## 회차 14 (2026-07-09)
+
+- 시도: T7a — 티커 검색/차트/퀀트 백엔드
+  - 데이터: Yahoo Finance 공개 엔드포인트(무키). v8 chart(일봉 OHLCV), v1 search(한글 종목명·.KS/.KQ 지원)
+  - server/lib/quant.ts: SMA 시리즈, 일수익률, 연변동성, 샤프(rf=0), MDD, RSI(14, Wilder),
+    역사적 VaR95(ceil(0.05n)번째 최악), 골든/데드크로스 감지, 신호 요약
+  - 프록시 라우트: /api/ticker/search?q=, /api/ticker/chart?symbol=&range=3mo|6mo|1y|3y (5분 캐시)
+- 결과: 완료. build PASS, test 75 PASS (VaR 분위 인덱스 1회 수정 후)
+- 다음 액션: T7b 프론트 — 헤더 검색창(자동완성) + SVG 캔들차트(SMA20/60 오버레이,
+  상승 빨강/하락 파랑 — dataviz 팔레트 검증: 4색 모두 PASS, 최악 인접 ΔE 41.3) + 지표 타일

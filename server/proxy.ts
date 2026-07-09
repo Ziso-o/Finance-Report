@@ -1,7 +1,10 @@
 import http from 'node:http';
 import type { SourceResult } from '../shared/types';
+import type { ChartRange, TickerChart } from '../shared/ticker';
 import './sources/index';
 import { getAdapter, listAdapters } from './sources/registry';
+import { computeQuant, smaSeries } from './lib/quant';
+import { fetchYahooChart, fetchYahooSearch } from './sources/ticker/yahoo';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const CACHE_TTL_MS = 55_000; // 프론트 60초 폴링보다 약간 짧게
@@ -53,6 +56,35 @@ async function fetchSource(id: string): Promise<SourceResult> {
   return p;
 }
 
+const RANGES = new Set<ChartRange>(['3mo', '6mo', '1y', '3y']);
+const tickerCache = new Map<string, { at: number; body: unknown }>();
+const TICKER_TTL_MS = 5 * 60_000;
+
+function tickerCached<T>(key: string, load: () => Promise<T>): Promise<T> {
+  const hit = tickerCache.get(key);
+  if (hit && Date.now() - hit.at < TICKER_TTL_MS) return Promise.resolve(hit.body as T);
+  return load().then((body) => {
+    tickerCache.set(key, { at: Date.now(), body });
+    return body;
+  });
+}
+
+async function buildTickerChart(symbol: string, range: ChartRange): Promise<TickerChart> {
+  const meta = await fetchYahooChart(symbol, range);
+  const closes = meta.candles.map((c) => c.c);
+  return {
+    symbol: meta.symbol,
+    name: meta.name,
+    currency: meta.currency,
+    range,
+    candles: meta.candles,
+    sma20: smaSeries(closes, 20),
+    sma60: smaSeries(closes, 60),
+    quant: computeQuant(meta.candles),
+    fetchedAt: new Date().toISOString(),
+  };
+}
+
 function json(res: http.ServerResponse, status: number, body: unknown): void {
   res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(body));
@@ -70,6 +102,35 @@ const server = http.createServer(async (req, res) => {
     const m = url.pathname.match(/^\/api\/source\/([\w-]+)$/);
     if (m) {
       json(res, 200, await fetchSource(m[1]));
+      return;
+    }
+
+    if (url.pathname === '/api/ticker/search') {
+      const q = url.searchParams.get('q')?.trim();
+      if (!q) {
+        json(res, 400, { error: 'q 파라미터가 필요합니다' });
+        return;
+      }
+      json(res, 200, { results: await tickerCached(`s:${q.toLowerCase()}`, () => fetchYahooSearch(q)) });
+      return;
+    }
+
+    if (url.pathname === '/api/ticker/chart') {
+      const symbol = url.searchParams.get('symbol')?.trim().toUpperCase();
+      const range = (url.searchParams.get('range') ?? '1y') as ChartRange;
+      if (!symbol) {
+        json(res, 400, { error: 'symbol 파라미터가 필요합니다' });
+        return;
+      }
+      if (!RANGES.has(range)) {
+        json(res, 400, { error: `range는 ${[...RANGES].join('/')} 중 하나여야 합니다` });
+        return;
+      }
+      try {
+        json(res, 200, await tickerCached(`c:${symbol}:${range}`, () => buildTickerChart(symbol, range)));
+      } catch (e) {
+        json(res, 502, { error: e instanceof Error ? e.message : String(e) });
+      }
       return;
     }
 
