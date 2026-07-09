@@ -174,3 +174,160 @@ body {
   .app-body { grid-template-columns: 1fr; }
   .breaking-panel { position: static; max-height: 320px; }
 }
+
+/* ── 티커 검색 ─────────────────────────────── */
+.ticker-search { position: relative; min-width: 280px; }
+
+.ticker-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+
+.ticker-input:focus { border-color: var(--accent); }
+
+.ticker-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  z-index: 30;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.ticker-option {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.ticker-option-active { background: rgba(229, 72, 77, 0.14); }
+
+.ticker-symbol { font-weight: 700; white-space: nowrap; }
+.ticker-name { color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.ticker-exch { color: var(--text-dim); font-size: 11px; white-space: nowrap; }
+
+/* ── 메인 영역 (티커 패널 + 뉴스 그리드) ───── */
+.main-area { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* ── 티커 패널 ─────────────────────────────── */
+.ticker-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.ticker-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ticker-title { margin: 0; font-size: 18px; }
+.ticker-sub { color: var(--text-dim); font-size: 13px; font-weight: 400; }
+
+.ticker-price { display: flex; gap: 10px; align-items: baseline; margin-top: 4px; font-size: 20px; }
+.ticker-price span { font-size: 14px; font-weight: 600; }
+
+.ticker-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.range-buttons { display: flex; gap: 4px; }
+
+.range-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.range-btn-active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+
+.close-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.close-btn:hover { color: var(--text); border-color: var(--text-dim); }
+
+/* ── 차트 ─────────────────────────────────── */
+.chart-wrap { width: 100%; }
+.candle-svg { width: 100%; height: auto; display: block; }
+
+.chart-legend {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.legend-line { width: 14px; height: 2px; display: inline-block; }
+
+/* ── 퀀트 지표 ────────────────────────────── */
+.signal-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+
+.signal-badge {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+.signal-good { color: #e66767; border-color: rgba(230, 103, 103, 0.5); background: rgba(230, 103, 103, 0.1); }
+.signal-bad { color: #3987e5; border-color: rgba(57, 135, 229, 0.5); background: rgba(57, 135, 229, 0.1); }
+
+.quant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.quant-tile {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.quant-label { font-size: 11px; color: var(--text-dim); margin-bottom: 4px; }
+.quant-value { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 국내 관례: 상승 빨강 / 하락 파랑 */
+.tone-up { color: #e66767; }
+.tone-down { color: #3987e5; }
+.tone-flat { color: var(--text-dim); }
+
+@media (max-width: 900px) {
+  .ticker-search { min-width: 0; flex: 1; }
+}
